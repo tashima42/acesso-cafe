@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Conversor de URLs para acesso CAFe</title>
+</head>
+
+<body>
+  <main>
+    <h1>Converter URL para acesso CAFe</h1>
+    <div>
+      <p>URL</p>
+      <input type="url" id="url-input" />
+      <button type="button" onclick="convertToCafe()">converter</button>
+    </div>
+    <div>
+      <p>Resultado: <a href="" id="result"></a></p>
+    </div>
+  </main>
+  <script>
+    const capesBaseUrl = "ez48.periodicos.capes.gov.br"
+
+    function convertToCafe() {
+      const urlInput = document.getElementById("url-input")
+      const result = document.getElementById("result")
+      const cafeUrl = toCafe(urlInput.value)
+      result.href = cafeUrl
+      result.innerText = cafeUrl
+    }
+
+    function toCafe(refUrl) {
+      const url = new URL(refUrl)
+      const subDomain = url.host.replaceAll(".", "-")
+      return url.protocol + "//" + subDomain + "." + capesBaseUrl + url.pathname + url.search
+    }
+  </script>
+</body>
+
+</html>
